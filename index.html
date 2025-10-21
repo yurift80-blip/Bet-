@@ -1,0 +1,160 @@
+<div class="casino-verde">
+    <aside class="sidebar">
+        <div class="logo">bet <span class="highlight">$$</span></div>
+        <div class="user-info">
+            <p>Usuário: <span id="username-display">Visitante</span></p>
+            <p class="user-balance">Saldo: R$ <span id="user-balance">0.00</span></p>
+            <p class="bonus-msg">🎁 Bônus por Cadastro: R$ 20,00</p>
+        </div>
+        <nav class="menu">
+            <a href="#lobby" class="menu-item active">Lobby / Jogos</a>
+            <div class="divider"></div>
+            <a href="#deposit" class="menu-item deposit-pix">DEPOSITAR (PIX)</a>
+            <a href="#withdraw" class="menu-item withdraw-pix">SACAR (PIX)</a>
+            <p class="pix-info">Saque: até 40s | Aposta: R$ 0.10 a R$ 100</p>
+            <div class="divider"></div>
+            <button id="logout-btn" class="menu-item logout-btn" style="display:none;">Sair</button>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        
+        <section id="auth-page" class="content-section active">
+            <h1>Bem-vindo! Receba R$ 20 de Bônus!</h1>
+            <div class="auth-box">
+                <div class="tab-buttons">
+                    <button class="auth-tab active" data-tab="register">Cadastro</button>
+                    <button class="auth-tab" data-tab="login">Login</button>
+                </div>
+                
+                <form id="register-form" class="auth-form active">
+                    <input type="email" id="reg-email" placeholder="Email" required>
+                    <input type="text" id="reg-username" placeholder="Nome de Usuário" required>
+                    <input type="password" id="reg-password" placeholder="Senha" required>
+                    <button type="submit">Cadastrar e Receber R$ 20</button>
+                    <p class="auth-message" id="reg-message"></p>
+                </form>
+
+                <form id="login-form" class="auth-form">
+                    <input type="text" id="log-username" placeholder="Nome de Usuário" required>
+                    <input type="password" id="log-password" placeholder="Senha" required>
+                    <button type="submit">Entrar</button>
+                    <p class="auth-message" id="log-message"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="lobby" class="content-section">
+            <h1 class="game-lobby-title">Lobby de Jogos</h1>
+            <p class="bet-info">Apostas de R$ 0,10 a R$ 100,00</p>
+            
+            <section class="game-lobby">
+                <div class="game-card" data-game="slot777">
+                    <div class="game-image" style="background-color: #FFD700; color: #333333;">SLOT 🎰</div>
+                    <p class="game-title">Caça-Níquel Clássico</p>
+                    <button class="game-action-btn">JOGAR AGORA</button>
+                </div>
+                <div class="game-card" data-game="mines">
+                    <div class="game-image" style="background-color: #000000; color: #00FF00;">MINES 💣</div>
+                    <p class="game-title">Mines</p>
+                    <button class="game-action-btn">JOGAR AGORA</button>
+                </div>
+                <div class="game-card" data-game="rocket-crash">
+                    <div class="game-image" style="background-color: #FF4500; color: #FFFFFF;">FOGUETE CRASH 🚀</div>
+                    <p class="game-title">🚀 Foguete Crash (Multiplicador)</p>
+                    <button class="game-action-btn">JOGAR AGORA</button>
+                </div>
+            </section>
+        </section>
+
+        <section id="slot777" class="content-section game-view">
+            <h1>🎰 Caça-Níquel Clássico</h1>
+            <div class="game-frame">
+                <div class="reels">
+                    <div class="reel" id="reel1">7</div>
+                    <div class="reel" id="reel2">7</div>
+                    <div class="reel" id="reel3">7</div>
+                </div>
+                <div class="slot-controls">
+                    <div class="bet-input">
+                        <span>Aposta (R$):</span>
+                        <input type="number" id="slot-bet" value="1.00" min="0.10" max="100.00" step="0.10">
+                    </div>
+                    <button id="slot-spin-btn">GIRAR!</button>
+                    <p id="slot-result" class="result-message"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mines" class="content-section game-view">
+            <h1>💣 Mines</h1>
+            <div class="game-frame">
+                <div class="mines-controls">
+                    <div class="bet-input">
+                        <span>Aposta (R$):</span>
+                        <input type="number" id="mines-bet" value="2.00" min="0.10" max="100.00" step="0.10">
+                    </div>
+                    <div class="mines-info">
+                        <span>Bombas: </span>
+                        <select id="mines-count">
+                            <option value="3">3</option>
+                            <option value="5" selected>5</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <button id="mines-start-btn">COMEÇAR JOGO</button>
+                    <button id="mines-cashout-btn" disabled>SACAR (R$ <span id="mines-cashout-value">0.00</span>)</button>
+                </div>
+                <div class="mines-grid" id="mines-grid">
+                    </div>
+            </div>
+        </section>
+
+        <section id="rocket-crash" class="content-section game-view">
+            <h1>🚀 Foguete Crash</h1>
+            <div class="game-frame">
+                <div class="rocket-controls">
+                    <div class="bet-input">
+                        <span>Aposta (R$):</span>
+                        <input type="number" id="rocket-bet" value="2.00" min="0.10" max="100.00" step="0.10">
+                    </div>
+                    <button id="rocket-start-btn" class="active">APOSTAR & LANÇAR</button>
+                    <button id="rocket-cashout-btn" disabled>SACAR (x<span id="rocket-multiplier-display">1.00</span>)</button>
+                </div>
+                
+                <div class="rocket-canvas-area">
+                    <div class="rocket-display" id="rocket-display">
+                        <span id="current-multiplier" class="multiplier-text">x1.00</span>
+                        <div class="rocket-icon" id="rocket-icon">🚀</div>
+                    </div>
+                    <p id="rocket-message" class="result-message">Coloque sua aposta e aperte LANÇAR.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="deposit" class="content-section">
+            <h1>Depósito via PIX</h1>
+            <p>Seu depósito será creditado **em 40 segundos**.</p>
+            <div class="transaction-box">
+                <p>Valor a Depositar:</p>
+                <input type="number" placeholder="Mínimo R$ 10,00" min="10" required>
+                <p class="pix-key-info">Chave PIX 194 435 827 75</p>
+                <button class="deposit-pix" onclick="alert('Simulação: PIX de depósito realizado. O valor seráódigoeditado no seu saldo.')">copiar e colar codigo no seu banco</button>
+            </div>
+        </section>
+
+        <section id="withdraw" class="content-section">
+            <h1>Saque via PIX</h1>
+            <p>Processamento do saque: **até 40 segundos**.</p>
+            <div class="transaction-box">
+                <p>Valor a Sacar:</p>
+                <input type="number" id="withdraw-amount" placeholder="Mínimo R$ 30,00" min="50" required>
+                <input type="text" id="withdraw-key" placeholder="Sua Chave PIX (CPF, Email, Telefone)" required>
+                <button id="withdraw-btn" class="withdraw-pix">Solicitar Saque</button>
+                <p id="withdraw-message" class="result-message"></p>
+            </div>
+        </section>
+                     © 2024. bet $$
+    </main>
+</div>
